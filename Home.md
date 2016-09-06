@@ -1,4 +1,4 @@
 #所有笔记
-###SQL
-###article
+###[SQL文件](https://github.com/Kuangcp/Notes/tree/master/SQL)
+###[打字的文章](https://github.com/Kuangcp/Notes/tree/master/article)
 
