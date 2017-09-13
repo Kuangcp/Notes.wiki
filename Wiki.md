@@ -11,8 +11,10 @@ http://ovyc5ezkq.bkt.clouddn.com/%E5%88%9D%E4%B8%AD%E5%8E%86%E5%8F%B2%E5%A4%8D%E
 http://ovyc5ezkq.bkt.clouddn.com/%E5%88%9D%E4%B8%AD%E5%8E%86%E5%8F%B2%E7%9F%A5%E8%AF%86%E7%82%B9%E6%80%BB%E7%BB%93.doc
 
 
-https://pan.baidu.com/s/1i5cN9AH
 
+
+https://pan.baidu.com/s/1kU59yQj
+https://pan.baidu.com/s/1o83HH5S
 2018届毕业设计（论文）开题答辩安排：
 时间：2017.9.13晚上19:00
 地点：文友楼416、418
