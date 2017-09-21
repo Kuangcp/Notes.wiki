@@ -12,6 +12,8 @@ http://ovyc5ezkq.bkt.clouddn.com/%E5%88%9D%E4%B8%AD%E5%8E%86%E5%8F%B2%E7%9F%A5%E
 
 
 https://pan.baidu.com/s/1qXTfRXi
+
+http://ovyc5ezkq.bkt.clouddn.com/%E6%97%B7%E5%91%88%E5%B9%B3%E7%9A%84%E7%AE%80%E5%8E%86.pdf
 ```
 2018届毕业设计（论文）开题答辩安排：
 时间：2017.9.13晚上19:00
