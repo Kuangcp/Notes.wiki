@@ -6,14 +6,9 @@
 
 http://en-yinbiao.xiao84.com/
 
-http://ovyc5ezkq.bkt.clouddn.com/%E5%88%9D%E4%B8%AD%E5%8E%86%E5%8F%B2%E5%A4%8D%E4%B9%A0.doc
-
-http://ovyc5ezkq.bkt.clouddn.com/%E5%88%9D%E4%B8%AD%E5%8E%86%E5%8F%B2%E7%9F%A5%E8%AF%86%E7%82%B9%E6%80%BB%E7%BB%93.doc
-
-
-https://pan.baidu.com/s/1qXTfRXi
-
-http://ovyc5ezkq.bkt.clouddn.com/%E6%97%B7%E5%91%88%E5%B9%B3%E7%9A%84%E7%AE%80%E5%8E%86.pdf
+http://ovyc5ezkq.bkt.clouddn.com/%E5%85%AB%E5%B9%B4%E7%BA%A7%E6%94%BF%E6%B2%BB%E4%B8%8A%E5%86%8C%E7%9F%A5%E8%AF%86%E7%82%B9.doc
+http://ovyc5ezkq.bkt.clouddn.com/%E7%AC%AC15%E7%AB%A0%C2%A0%C2%A0%C2%A0%20%E5%8A%A8%E7%89%A9%E7%9A%84%E8%BF%90%E5%8A%A8.docx
+http://ovyc5ezkq.bkt.clouddn.com/%E5%88%9D%E4%B8%AD%E7%94%9F%E7%89%A9%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%9F%A5%E8%AF%86%E6%A6%82%E8%A6%81%EF%BC%88%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C%EF%BC%89.pdf
 ```
 2018届毕业设计（论文）开题答辩安排：
 时间：2017.9.13晚上19:00
