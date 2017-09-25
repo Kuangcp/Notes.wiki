@@ -7,7 +7,8 @@
 http://en-yinbiao.xiao84.com/
 
 https://beian.aliyun.com/assets/images/pics/upload_source15_jx_gr.jpg
-https://beian.aliyun.com/order/downloadVerificationForm.do?spm=a3c00.7621332.a3c20.7.d471d8230sBCF&baOrderId=23620255429
+
+http://ovyc5ezkq.bkt.clouddn.com/downloadVerificationForm.do
 
 ```
 2018届毕业设计（论文）开题答辩安排：
