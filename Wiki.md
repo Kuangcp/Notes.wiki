@@ -4,6 +4,9 @@
 
 - [开题答辩文档](http://static.bcedocument.com/reader/v2/console/index.html?docId=doc-higq7j89c3mrre7&token=TOKEN&host=BCEDOC&enviroment=online)
 
+
+http://oscenptok.bkt.clouddn.com/gradle-4.2.1.zip
+
 http://en-yinbiao.xiao84.com/
 
 https://beian.aliyun.com/assets/images/pics/upload_source15_jx_gr.jpg
