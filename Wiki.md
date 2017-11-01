@@ -14,6 +14,8 @@ https://beian.aliyun.com/assets/images/pics/upload_source15_jx_gr.jpg
 
 http://ovyc5ezkq.bkt.clouddn.com/downloadVerificationForm.do
 
+
+http://ovyc5ezkq.bkt.clouddn.com/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%28%E7%BB%88%E6%9E%81%E7%89%88%29.pdf
 ```
 2018届毕业设计（论文）开题答辩安排：
 时间：2017.9.13晚上19:00
