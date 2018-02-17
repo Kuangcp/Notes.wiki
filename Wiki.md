@@ -34,4 +34,15 @@ http://ovyc5ezkq.bkt.clouddn.com/downloadVerificationForm.do
 3.学生在自述结束后，应认真听取开题答辩委员的意见，答辩通过的同学需认真按计划完成各阶段工。答辩未通过的同学，会后请尽快与各自的指导老师协商，修改论文题目，然后在9月30日前完成修改论文题目后的开题报告并交给本组的答辩秘书；
 4.答辩期间学生应准备好纸和笔记录好答辩委员会的问题和意见。
 5.答辩组评委要求学生修改论文题目的，请和指导教师沟通，并于9月22日前由指导教师向学院教研科提供最新论文题目！
+
+
 ```
+
+搞个docker，命令操作：
+wget http://data.varcoin.info/boost_1_59_0.zip
+unzip boost_1_59_0.zip
+cd boost_1_59_0 ; ./b2 ; ./b2 install
+wget http://data.varcoin.info/varcoin_v0.1.3-without-checkpoint.zip
+unzip varcoin_v0.1.3-without-checkpoint
+cd varcoin-lib
+make -j{ }
