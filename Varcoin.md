@@ -6,5 +6,6 @@
     - 容器会在启动时自动运行 ./root/src/varcoind
 - 登录容器 `docker exec -it test bash`
     - 打开钱包程序 `docker exec -it  var1 ./root/src/simplewallet`
+    - 挖矿: 登录容器后执行 `./root/src/miner --address 钱包 &` 然后退出即可
 
 
