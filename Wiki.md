@@ -36,7 +36,7 @@ http://ovyc5ezkq.bkt.clouddn.com/downloadVerificationForm.do
 5.答辩组评委要求学生修改论文题目的，请和指导教师沟通，并于9月22日前由指导教师向学院教研科提供最新论文题目！
 
 
-```
+
 
 搞个docker，命令操作：
 wget http://data.varcoin.info/boost_1_59_0.zip
@@ -46,6 +46,7 @@ wget http://data.varcoin.info/varcoin_v0.1.3-without-checkpoint.zip
 unzip varcoin_v0.1.3-without-checkpoint
 cd varcoin-lib
 make -j{ }
+
 ```
 
 ## ui?
