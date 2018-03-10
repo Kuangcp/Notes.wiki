@@ -46,3 +46,6 @@ wget http://data.varcoin.info/varcoin_v0.1.3-without-checkpoint.zip
 unzip varcoin_v0.1.3-without-checkpoint
 cd varcoin-lib
 make -j{ }
+```
+
+## ui?
