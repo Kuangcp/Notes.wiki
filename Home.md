@@ -4,7 +4,7 @@
 [![目录](https://img.shields.io/badge/Repo-Notes-brightgreen.svg)](https://github.com/Kuangcp/Notes)  
 [![目录](https://img.shields.io/badge/Repo-Scripts-brightgreen.svg)](https://github.com/Kuangcp/Scripts)  
 [![目录](https://img.shields.io/badge/Repo-JavaBase-brightgreen.svg)](https://github.com/Kuangcp/JavaBase)  
-[![目录](https://img.shields.io/badge/Repo-LearnJavaEcology-brightgreen.svg)](https://github.com/Kuangcp  /LearnJavaEcology)  
+[![目录](https://img.shields.io/badge/Repo-LearnJavaEcology-brightgreen.svg)](https://github.com/Kuangcp/LearnJavaEcology)  
 [![目录](https://img.shields.io/badge/Repo-JavaToolKit-brightgreen.svg)](https://github.com/Kuangcp/JavaToolKit)  
 [![目录](https://img.shields.io/badge/Repo-ImageRepos-brightgreen.svg)](https://github.com/Kuangcp/ImageRepos)  
 [![目录](https://img.shields.io/badge/Repo-MythRedisClient-brightgreen.svg)](https://github.com/Kuangcp  /MythRedisClient)
