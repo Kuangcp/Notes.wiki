@@ -1,6 +1,6 @@
 # 常用仓库
 
-[![目录](https://img.shields.io/badge/Repo-Configs-brightgreen.svg)](https://github.com/Kuangcp/Configs)
+[Config](https://github.com/Kuangcp/Configs)
 [![目录](https://img.shields.io/badge/Repo-Notes-brightgreen.svg)](https://github.com/Kuangcp/Notes)
 [![目录](https://img.shields.io/badge/Repo-Scripts-brightgreen.svg)](https://github.com/Kuangcp/Scripts)
 [![目录](https://img.shields.io/badge/Repo-JavaBase-brightgreen.svg)](https://github.com/Kuangcp/JavaBase)
