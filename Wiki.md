@@ -19,7 +19,8 @@ http://www.chsi.com.cn/xlcx/bg.do?vcode=984632925662&trnd=4337257862394633293303
 
 
 [阿里巴巴开发手册](http://ovyc5ezkq.bkt.clouddn.com/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%28%E7%BB%88%E6%9E%81%E7%89%88%29.pdf)
-```
+
+
 2018届毕业设计（论文）开题答辩安排：
 时间：2017.9.13晚上19:00
 地点：文友楼416、418
@@ -49,6 +50,14 @@ unzip varcoin_v0.1.3-without-checkpoint
 cd varcoin-lib
 make -j{ }
 
-```
 
-## ui?
+
+
+
+magnet:?xt=urn:btih:6bba0fef23f0626e645cc3405b07cd3b9b55a871
+
+magnet:?xt=urn:btih:f1a970aff70bf6a64f720689d357633477ebd0a8
+
+magnet:?xt=urn:btih:9ee5213dcb0955595788db732b09f63f9bbd5367
+
+magnet:?xt=urn:btih:3f6a0e34af7e0bcb1791bd7069e72248d66aa53a
