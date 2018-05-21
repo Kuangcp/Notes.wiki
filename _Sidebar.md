@@ -1,10 +1,10 @@
-* [ ApiAndDoc ](./ApiAndDoc.md)
-* [ AppList ](./AppList.md)
-* [ Platform ](./Platform.md)
-* [ Process ](./Process.md)
-* [ Repository ](./Repository.md)
-* [ SUMMARY ](./SUMMARY.md)
-* [ Website ](./Website.md)
+* [ ApiAndDoc ](ApiAndDoc)
+* [ AppList ](AppList)
+* [ Platform ](Platform)
+* [ Process ](Process)
+* [ Repository ](Repository)
+* [ SUMMARY ](SUMMARY.md)
+* [ Website ](Website.md)
 * 【 Article 】
     * [[CleanCode|./Article/CleanCode]]
     * [[Font|./Article/Font]]
