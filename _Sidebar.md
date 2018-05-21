@@ -3,8 +3,8 @@
 * [ Platform ](Platform)
 * [ Process ](Process)
 * [ Repository ](Repository)
-* [ SUMMARY ](SUMMARY.md)
-* [ Website ](Website.md)
+* [ SUMMARY ](SUMMARY)
+* [ Website ](Website)
 * 【 Article 】
     * [[CleanCode|./Article/CleanCode]]
     * [[Font|./Article/Font]]
