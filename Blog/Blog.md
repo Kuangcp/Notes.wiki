@@ -18,11 +18,7 @@
     - [生活](#生活)
     - [商业](#商业)
 
-<<<<<<< HEAD
-`目录 end` |_2018-04-14_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
-=======
 `目录 end` |_2018-05-16_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
->>>>>>> f5a04d07c9a22126f0b47ce8ae8ab8e19ea7fe45
 ****************************************
 
 > 只用来记录非技术类的文章,技术类的直接放到对应的笔记中去
