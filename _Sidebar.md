@@ -6,9 +6,9 @@
 * [ SUMMARY ](./SUMMARY.md)
 * [ Website ](./Website.md)
 * 【 Article 】
-    * [[CleanCode|/Article/CleanCode]]
-    * [[Font|/Article/Font]]
-    * [[FreeBook|/Article/FreeBook]]
+    * [[CleanCode|./Article/CleanCode]]
+    * [[Font|./Article/Font]]
+    * [[FreeBook|./Article/FreeBook]]
     * [[Memorandum|/Article/Memorandum]]
     * [[NotCode|/Article/NotCode]]
     * [[ReadBook|/Article/ReadBook]]
