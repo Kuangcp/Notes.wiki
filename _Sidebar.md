@@ -1,4 +1,4 @@
-* [ Introduction ](Home.md)
+* [ Introduction ](Home)
 * [ ApiAndDoc ](ApiAndDoc)
 * [ AppList ](AppList)
 * [ Platform ](Platform)
