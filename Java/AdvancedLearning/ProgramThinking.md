@@ -2,28 +2,32 @@
  
 - [开发思想](#开发思想)
     - [抽象](#抽象)
-    - [代码质量分析](#代码质量分析)
-        - [Checkstyle](#checkstyle)
-        - [FindBugs](#findbugs)
+    - [面向过程](#面向过程)
+    - [面向对象](#面向对象)
+        - [OOP](#oop)
+        - [面向过程和面向对象的对比](#面向过程和面向对象的对比)
     - [DDD 领域驱动设计](#ddd-领域驱动设计)
-    - [TDD 测试驱动开发](#tdd-测试驱动开发)
-        - [测试技术](#测试技术)
-            - [测试替身](#测试替身)
-                - [虚设对象](#虚设对象)
-                - [存根对象](#存根对象)
-                - [伪装替身](#伪装替身)
-                - [模拟对象](#模拟对象)
-        - [Mockito学习](#mockito学习)
+        - [聚合](#聚合)
+        - [参考实践项目](#参考实践项目)
+    - [数据的操作](#数据的操作)
+        - [CURD](#curd)
+        - [CQRS](#cqrs)
     - [组件模型](#组件模型)
         - [SOA](#soa)
-        - [微服务](#微服务)
+        - [MSA](#msa)
+    - [杂项](#杂项)
+        - [国际化的配置](#国际化的配置)
 - [编程习惯](#编程习惯)
     - [接口定义](#接口定义)
     - [日志规范](#日志规范)
     - [异常处理](#异常处理)
+    - [代码质量分析](#代码质量分析)
+        - [Checkstyle](#checkstyle)
+        - [FindBugs](#findbugs)
+        - [阿里巴巴的代码检查](#阿里巴巴的代码检查)
     - [配置文件](#配置文件)
 
-`目录 end` |_2018-04-08_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-06-04_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # 开发思想
 > 有关开发的理论性思想,编写,测试,部署等
@@ -40,110 +44,91 @@
 
 抽象能力的高低，很大程度上反映了一个程序员的能力的高低
 
-*********************************
-## 代码质量分析
-- 测试对代码的覆盖率
-- 代码的格式是否清晰，有助于差异比较和可读性
-- 是否很可能会出现NPE
-- 是否忘记了域对象中的equals和hashCode方法
 
-### Checkstyle
-### FindBugs
+*********************
+## 面向过程
+> 只有数据和函数, 使用函数改变数据状态
 
+## 面向对象
+> OO  Object Oriented
 
+> [参考博客: 再见面向对象编程？](http://www.jdon.com/48231)
+
+### OOP
+> [维基 OOP](https://en.wikipedia.org/wiki/Object-oriented_programming) | [中文版](https://zh.wikipedia.org/wiki/%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1)
+
+### 面向过程和面向对象的对比
+> 示例 把大象塞进冰箱:
+>> 面向过程, 冰箱开门(冰箱) 冰箱装进(冰箱, 大象) 冰箱关门(冰箱)
+>> 面向对象 冰箱.开门().装进(大象).关门()
+
+- 面向过程
+    - 优点：性能比面向对象高，因为类调用时需要实例化，开销比较大，比较消耗资源;比如单片机、嵌入式开发、Linux/Unix等一般采用面向过程开发，性能是最重要的因素。
+    - 缺点：没有面向对象易维护、易复用、易扩展
+- 面向对象    
+    - 优点：易维护、易复用、易扩展，由于面向对象有封装、继承、多态性的特性，可以设计出低耦合的系统，使系统更加灵活、更加易于维护
+    - 缺点：性能比面向过程低
 *************************************************
 ## DDD 领域驱动设计
+> [领域驱动设计(DDD:Domain-Driven Design)](http://www.jdon.com/ddd.html)`入门贴`
+
+> [领域驱动设计 软件核心复杂性应对之道 Eric J. Evans 在线阅读](http://ishare.iask.sina.com.cn/f/69200951.html)
+> [领域驱动设计精简版 ](http://www.infoq.com/cn/minibooks/domain-driven-design-quickly)
 
 > [参考博客](http://kb.cnblogs.com/page/117717/) | [讨论](http://www.cnblogs.com/netfocus/p/3307971.html) | [基础](http://www.cnblogs.com/netfocus/archive/2011/10/10/2204949.html)
 
-********************
-## TDD 测试驱动开发
-> Java程序员修炼之道 测试驱动开发章节
+> [参考博客: 危险的DDD聚合根](http://www.cnblogs.com/netfocus/archive/2012/09/08/2676985.html) 初步感受是DDD禁不起变化, 必须要在起初就设计好一个完备的体系
+> [参考博客: DDD应用的思考](http://www.jdon.com/47313)`提出了关于领域设计的困惑`
 
-![p276.jpg](https://raw.githubusercontent.com/Kuangcp/ImageRepos/master/Tech/Book/Java7Developer/p276.jpg)
+### 聚合
+聚合根的修改行为应该属于聚合根实体对象自己，用聚合根行为守护其内部状态的一致性是DDD设计核心，如果聚合根内部的状态直接暴露给外界（通过领域服务）任意修改，那么会导致状态变化混乱，难以调试和跟踪。
+### 参考实践项目
+> [enode](https://github.com/tangxuehua/enode)`C#实现`
+> [](https://github.com/liangzeng/cqrs)
 
-`TDD带来的好处`
-- 更清晰的代码 只写需要的代码
-- 更好的设计  有些开发人员管TDD叫测试驱动的设计
-- 更出色的灵活性 TDD会鼓励按接口编码
-- 更快速的反馈  不会直到系统上线才知道bug的存在
+*****************************
+## 数据的操作
+### CURD
+### CQRS
+> [www.cqrs.nu](http://www.cqrs.nu/)`CQRS Guides`  
+> [event-sourcing](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)| [中文版](https://docs.microsoft.com/zh-cn/azure/architecture/patterns/event-sourcing)   `微软关于azure的技术性文档`  
 
-`红 - 绿 - 重构循环`
-- 先编写不能通过测试的红色代码，就是一个简单的思路编写
-- 然后修改，让测试通过，然后完善设计，进行重构编写，又进入红绿阶段，然后再重构
+> [event-sourcing-in-practice](https://ookami86.github.io/event-sourcing-in-practice/) 
+> [参考博客:  CQRS & Event Sourcing ](https://www.cnblogs.com/netfocus/category/361988.html)  
+> [参考博客: 领域驱动设计的实践 – CQRS & Event Sourcing](https://www.jianshu.com/p/9a3f8d514fcd) `图文并茂的讲解CQRS思想`
 
-- 重构是为了通过测试你写的快速实现，重构减轻自己和别人的技术债务(临时凑合出来的设计或代码将来会付出更多的工作)
-    - 有了通过测试， 就可以放心的重构，应该实现的业务逻辑就不可能会被忽视
-- `多个测试用例 为了覆盖更多情况`
-    - 按照TDD风格，就应该为之前编写的测试用例，进行多路径全覆盖，这个测试依然是红绿重构循环。
+> [eventapis](https://github.com/kloiasoft/eventapis)`Java实现的CQRS`
+> [CQRS journey](http://cqrsjourney.github.io/) `微软团队的项目`
 
-`深入思考 红 绿 重构循环`
-- 失败测试（红）
-    - 一些开发人员喜欢编写编译失败的测试，喜欢等到绿色步骤才提供实现代码
-    - 也有一些开发人员喜欢先把测试调用的方法签名写出来，这样虽然编译能通过，但还是失败
-- 通过测试
-    - 这一步应该尽量少写代码，只要能测试通过即可。
-- 重构
-    - 许多地方需要重构，一般是： 去掉硬编码的变量，
-    - 或把大方法拆分，对于面向对象来说应该遵循 SOLID 原则 [解释SOLID原则](/Java/模式之禅.md)
-    - 可以把通用的设置和拆卸代码提取出来。可以重命名测试，以便于更准确地反应他的意图，根据静态分析工具例如`CheckStyle` `FindBugs`
-![p283.jpg](https://raw.githubusercontent.com/Kuangcp/ImageRepos/master/Tech/Book/Java7Developer/p283.jpg)
-- 应该尽可能的遵守单个测试循环的开发模型，不要同时开多个测试循环，一堆红色
-
-_JUnit_
-- 主要的三个特性： 
-    - 用于测试预期结果和异常的断言， assertEquals()
-    - 设置和拆卸通用测试数据的能力， @Before @After
-    - 运行测试套件的测试运行器
-
-_一个基本的JUnit测试_
-- @Before 标记方法， 测试运行前准备测试数据
-- @After 标记方法， 测试运行完成后拆卸测试数据
-- @Test 测试方法 例如：预期的异常`@Test(expected=NullPointException.class)`
-
-### 测试技术
-#### 测试替身
-> 泛指任何出于测试目的的替换真实对象的假冒对象，为了解决测试代码的依赖项问题。  
-四种方式： 虚设，伪装，存根，模拟
-
-![p286](https://raw.githubusercontent.com/Kuangcp/ImageRepos/master/Tech/Book/Java7Developer/p286.jpg)
-
-##### 虚设对象
-- 他是用来填充参数列表，填补那些总也不会用的必填域。大多数情况下，甚至可以传入null，就是把需要的参数虚拟出来
-    - 只是为了避免NPE，让代码能跑起来
-
-##### 存根对象
-- 用来代替真实环境对象，需要有做出相同响应的对象，就是存根对象
-    - 将一些外部类或三方资源，写一个类，以及对应的方法，来提供测试运行
-
-##### 伪装替身
-- 伪装替身，可以看作是存根的升级。他做的工作几乎是和生产代码是一样的，单位了满足测试需求也会使用便捷的方式
-    - 例如 内存数据库HSQLDB 的使用，
-
-##### 模拟对象
-- 存根对象的调用通常会返回形同的结果。所以不能模拟任何与状态有关的行为，模拟对象就能够更好的胜任
-    - 在准备要用的模拟对象时，告诉他会有哪些调用，以及对应的相应，模拟会和DI结合更好。可以用一个虚拟的对象，这个对象完全按照已知方式行动
-- 模拟类库：[Mockito官网](http://mockito.org)
-    - 调用mock()方法创建模拟对象，并将模拟目标类型的class对象作为参数传进去。
-    - 然后要把模拟对象需要的行为记录下来，通过 when方法表明要记录哪些方法的行为，然后用thenReturn方法指定期望结果。
-
-
-*******************
-### Mockito学习
-
+- [ ] 
 *************************
 ## 组件模型
 ### SOA
-> [百度百科定义](https://baike.baidu.com/item/SOA/2140650)
+> [参考博客: SOA面向服务架构](http://www.jdon.com/soa.html)
 
-- [参考博客: SOA面向服务架构](http://www.jdon.com/soa.html)
+_[Spring Web 应用的最大败笔](http://www.jdon.com/45857)_
+- 传统意义上的SOA 内部封装的是数据表的DTO 也被称为 失血模型,贫血模型,  从而导致SOA服务内部腐烂堵塞，违背SOA自治和可用性等原则约束
+    - 我现在使用Java的SpringMVC进行开发的东西, MVC架构, 然后JavaBean, Dao层或者JPA的Repository, Service层, Controller层, 而且还使用了好几年了
+    1. Web层负责处理用户输入，并返回正确的响应返回给用户。 web层与服务层通信。
+    2. 服务层作为一个事务边界。它也负责授权和包含我们的应用程序的业务逻辑。服务层管理的域模型对象，并与其他服务和存储库层进行通信。
+    3. 存储库/数据访问层负责与所使用的数据的存储进行通信。
+    - 正如这个毕业设计的项目  [Graduate](https://github.com/Kuangcp/Graduate), 显然的都具有如上提到的各种缺陷, 
+    - 每一个 DTO 只具有属性, 而没有方法, 一个DTO就要对应一个服务, 服务之间再相互注入, 就会有很有依赖, 甚至循环依赖
 
-### 微服务
+### MSA
+> 微服务
+
+>　[参考博客: SOA 与 MSA（微服务架构）](https://blog.csdn.net/ztguang/article/details/52894794)
 > [码农翻身:从SOA到微服务](https://mp.weixin.qq.com/s?__biz=MzAxOTc0NzExNg==&mid=2665513674&idx=1&sn=fbc727b7c8ff6d03f5d53478b6d4e585&chksm=80d67a89b7a1f39ff0c3589a4a4076e323fab18379fc8d085c133b88e4db104f87988b29d246&scene=21#wechat_redirect)
 
 - [码农翻身:我是一个函数](https://mp.weixin.qq.com/s?__biz=MzAxOTc0NzExNg==&mid=2665513873&idx=1&sn=2383f099fb353e59649167e723575158&chksm=80d67bd2b7a1f2c4ae61704b8a2bd330764d20f0e2fafa6fdff55c99ea68272b3cff851684cc&scene=21#wechat_redirect) `详解了RPC, 也就是RMI(远程过程调用)规范的实现`
 
+> [微服务 MSA](http://www.spring4all.com/article/609)
 
+## 杂项
+### 国际化的配置
+- 将配置文件按语言分别配置
+- 然后在加载时设定语言的配置, 然后加载对应文件夹下的配置文件
 ********************************
 # 编程习惯
 -  [知乎专栏-程序员你为什么这么累？](https://zhuanlan.zhihu.com/p/28705206) | [专栏的源码](https://github.com/xwjie/PLMCodeTemplate)
@@ -174,6 +159,20 @@ _一个基本的JUnit测试_
     - 后台（如队列等）异常一定要有通知机制，要第一时间知道异常。
     - 少加空判断，加了空判断就要测试为空的场景！
 
+
+## 代码质量分析
+- 测试对代码的覆盖率
+- 代码的格式是否清晰，有助于差异比较和可读性
+- 是否很可能会出现NPE
+- 是否忘记了域对象中的equals和hashCode方法
+
+### Checkstyle
+
+### FindBugs
+
+### 阿里巴巴的代码检查
+
+*********************************
 
 ## 配置文件
 千万业务代码里面不要和读取配置的代码耦合在一起。切记！

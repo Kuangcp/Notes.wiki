@@ -17,9 +17,7 @@
 * 【 Blog 】
     * [Arithmetic](Arithmetic)
     * [Blog](Blog)
-    * [Go](Go)
     * [Java](Java)
-    * [Python](Python)
     * [Server](Server)
     * [Solution](Solution)
     * [View](View)
@@ -41,6 +39,7 @@
     * 【 FrontEnd/Node 】
         * [NodeJS](NodeJS)
     * [Hexo](Hexo)
+    * [JavaScript](JavaScript)
     * [LearnPS](LearnPS)
     * [ResponseCode](ResponseCode)
     * [ViewSolution](ViewSolution)
@@ -49,7 +48,6 @@
     * [FPBase](FPBase)
     * [Go](Go)
     * [Groovy](Groovy)
-    * [JavaScript](JavaScript)
     * [Kotlin](Kotlin)
     * [Scala](Scala)
 * 【 Java 】
@@ -67,6 +65,7 @@
         * [IO](IO)
         * [JDBC](JDBC)
         * [JMS](JMS)
+        * [Java8](Java8)
         * [JavaPerformance](JavaPerformance)
         * [JavaTest](JavaTest)
         * [MultipleLanguage](MultipleLanguage)
@@ -97,8 +96,8 @@
         * [SpringMVC](SpringMVC)
         * [SpringMessageQue](SpringMessageQue)
         * [SpringSecurity](SpringSecurity)
+        * [SpringWebFlux](SpringWebFlux)
         * [SpringbootDatabase](SpringbootDatabase)
-        * [SpringbootDemoCreate](SpringbootDemoCreate)
         * [Transactional](Transactional)
     * 【 Java/TemplateEngine 】
         * [Thymeleaf](Thymeleaf)
@@ -107,6 +106,7 @@
         * [IDEA](IDEA)
         * [Lombok](Lombok)
         * [Maven](Maven)
+        * [PyCharm](PyCharm)
         * [SBT](SBT)
         * [Tomcat](Tomcat)
     * [AlibabaJavaStandard](AlibabaJavaStandard)
@@ -120,6 +120,8 @@
 * 【 Linux 】
     * 【 Linux/Alpine 】
         * [AlpineBase](AlpineBase)
+    * 【 Linux/Arch 】
+        * [Manjaro](Manjaro)
     * 【 Linux/Base 】
         * [LinuxBase](LinuxBase)
         * [LinuxCommand](LinuxCommand)
@@ -180,12 +182,15 @@
         * [RequirementsDocument](RequirementsDocument)
     * 【 Skills/FrameWork 】
         * [JavaBoot](JavaBoot)
+    * 【 Skills/Soft 】
+        * [VirtualBox](VirtualBox)
     * 【 Skills/Spider 】
         * [SpiderBase](SpiderBase)
     * 【 Skills/Work 】
         * [InterviewSkill](InterviewSkill)
         * [PomodoroTechnique](PomodoroTechnique)
         * [ShortcutKey](ShortcutKey)
+        * [WorkThinking](WorkThinking)
     * [AppManual](AppManual)
     * [CodingThinking](CodingThinking)
     * [Problem](Problem)

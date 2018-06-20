@@ -43,7 +43,6 @@
         - [rar](#rar)
         - [zip](#zip)
         - [7Z](#7z)
-- [TODO 学习使用](#todo-学习使用)
         - [总结](#总结)
     - [常用文件](#常用文件)
         - [划分](#划分)
@@ -51,7 +50,7 @@
             - [查看发行版](#查看发行版)
             - [查看系统所有用户信息](#查看系统所有用户信息)
 
-`目录 end` |_2018-05-03_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-06-05_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # 【文件管理】
 > Linux中认为万物皆文件
@@ -140,6 +139,7 @@ _find_
 
 > 递归删除目录下所有run后缀的文件 `find . -name "*.run"  | xargs rm -f`
 
+> 查找文件内容 `find etc/  |xargs grep -i java`
 ### 查看文件
 
 _ls_
@@ -186,7 +186,9 @@ _nl_
 - [参考博客: 每天一个linux命令(11)：nl命令](http://www.cnblogs.com/peida/archive/2012/11/01/2749048.html#/)
 
 _less_
-> 该命令的导航是和Vi体系一样的, 建议打开大文件使用less或者more 如果用vim,文件全加载到内存了
+> 该命令的导航是和Vi体系一样的, 建议打开大文件使用less或者more 如果用vim,文件全加载到内存了  
+> 诸多软件使用到了分页, 怀疑就是借助less实现的, 因为快捷键一模一样, 例如 man命令, 各个软件的-h, git的log 等等..优点很多
+
 - [ less命令简介](https://blog.csdn.net/caihaijiang/article/details/6113419)
 - z/b 上下翻页 g/G 文件首/尾 
 - F 监听文件
@@ -283,11 +285,12 @@ _mv_
     - -n 直接在控制台输出的操作的结果，源文件不变 
     - -i 在源文件中进行修改
 - `命令`
-    - p 打印
+    - p 打印 `sed -n Np 文件名`
     - a 新增 在下一行
     - i 插入 在上一行 将hello插入到第4行：`sed -in "4i hello" test.md`
     - c 替换 整行
     - s 替换 字符串的替换
+    - d 删除 行级别, 删除2-4行 `sed -i "2,4d" test.md`
 
 > 1. 截取指定行数到新文件 `sed -n ‘开始行数，结束行数p’ info.log > newFile.log`
 > 2. 修改配置文件中name的值为123 `sed -i "s/name=.*/name=123/g" config.conf`
@@ -470,7 +473,7 @@ _压缩_
 _解压_
 - 7z x file
     - -o 路径
-# TODO 学习使用
+- [ ] 7z命令的 学习使用
 ### 总结
 ```
     *.tar 用 tar -xvf 解压

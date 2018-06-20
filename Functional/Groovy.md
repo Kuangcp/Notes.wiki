@@ -1,26 +1,47 @@
 `目录 start`
  
 - [Groovy](#groovy)
+    - [书籍](#书籍)
+    - [语言特性](#语言特性)
     - [安装配置](#安装配置)
         - [在IDEA中](#在idea中)
         - [Maven引入Groovy](#maven引入groovy)
     - [Groovy基础](#groovy基础)
         - [Groovy特性](#groovy特性)
             - [默认导入](#默认导入)
+            - [隐式return](#隐式return)
             - [数字处理](#数字处理)
             - [变量，动态和静态类型，作用域](#变量动态和静态类型作用域)
             - [列表和映射语法](#列表和映射语法)
-        - [调用命令行](#调用命令行)
+            - [动态调用函数](#动态调用函数)
+        - [函数](#函数)
+        - [闭包](#闭包)
+        - [调用系统命令行](#调用系统命令行)
     - [与Java的差异](#与java的差异)
         - [Java不具备的Groovy特性](#java不具备的groovy特性)
     - [Groovy和Java的交互](#groovy和java的交互)
+        - [Maven中引入Groovy](#maven中引入groovy)
         - [Groovy调用Java](#groovy调用java)
         - [Java调用Groovy](#java调用groovy)
+    - [坑](#坑)
+        - [默认return](#默认return)
     - [Grails](#grails)
 
-`目录 end` |_2018-04-28_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-06-08_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # Groovy
+> [Groovy 官网](http://www.groovy-lang.org/) | 
+
+> [精通Groovy](https://www.ibm.com/developerworks/cn/education/java/j-groovy/j-groovy.html)
+> [Groovy：Java 程序员的 DSL](https://www.ibm.com/developerworks/cn/java/j-pg02179.html)
+> [w3cschool Groovy教程](https://www.w3cschool.cn/groovy/)
+> [并发编程网 Groovy教程](http://ifeve.com/category/groovy/)
+> [infoQ 上Groovy相关](http://www.infoq.com/cn/groovy)
+
+## 书籍
+> [Groovy in Action](http://ishare.iask.sina.com.cn/f/12475871.html) `在线阅读英文原版`
+
+## 语言特性
 - Groovy 具有的Java所没有的语言特性 ：
     - 函数字面值（闭包）
     - 对集合的一等支持
@@ -64,6 +85,11 @@ import java.util.*
 ```
 - 添加额外的JAR可以使用@Grab注解或者和Java一样加入到ClassPath中去
 
+#### 隐式return
+- [ ] 乍一眼看过去, Groovy 的方法是没有返回值的, 那么是真么没有返回值?
+
+- Groovy会在代码块的行末缺省return null, 如果末行有一个表达式, 并有返回值, 就会return该值, 略坑
+
 #### 数字处理
 - Groovy默认浮点数使用BigDecimal，Java中BigDecimal构造器入参是字符串，Groovy是数值，底层转换了一下，看起来更自然
 - 因为是脚本语言，可以在控制台直接运行。Groovy对BEDMAS是支持的 （括号，次方，除，乘，加，减）
@@ -88,7 +114,57 @@ import java.util.*
     - 映射：`maps = [Java:"2", A:2]` 声明Maps
     - [列表和映射的学习代码](https://github.com/kuangcp/JavaBase/blob/master/src/main/groovy/com/learn/base/LearnListAndMap.groovy)
 
-### 调用命令行
+#### 动态调用函数
+
+```groovy
+    // 当前类, 可以这么用
+    def test(name) {
+        return "Hi "+name
+    }
+    String a = "test"
+    print("${a}"("myth"))
+
+```
+```java
+    class Condition{
+        static isLevelMore(int level){
+            return level > 30
+        }
+    }
+    class Use {
+        static void main(String[]a){
+            // 跨类, 需要使用反射
+            // 1
+            MetaMethod method = Condition.metaClass.getMetaMethod("isLevelMore", 20)
+            println method
+            println method.invoke(Condition.class, 20)
+
+            // 2
+            Method method1 = Condition.class.getMethod("isLevelMore", int.class)
+            println method1.invoke(Condition.class, 40)
+            
+            // 3
+            Condition.getDeclaredMethods().toList().toSet().each {if(it.toString().contains("isLevelMore")){
+                println it.invoke(Condition.class, 40)
+            }}
+        }
+    }
+```
+### 函数
+> [参考博客: Groovy进阶之函数、闭包和类](https://www.tuicool.com/articles/iEBJnqF)
+
+### 闭包
+```groovy
+// 简单示例
+    def plus = { x, y ->
+        println "$x plus $y is ${x + y}"
+    }
+    plus(2, 3)
+```
+
+
+*************************
+### 调用系统命令行
 > [Groovy 执行"cp *"shell 命令 ](http://www.guanggua.com/question/183352-groovy-execute-cp-shell-command.html)
 
 1. 字符串.execute()
@@ -186,11 +262,70 @@ class Person{
 
 ***********************
 ## Groovy和Java的交互
+### Maven中引入Groovy
+> [参考文档 ](https://groovy.github.io/gmaven/groovy-maven-plugin/execute.html)
+
+- 此方法不能打包, 只是在idea中能成功运行
+```xml
+<!-- 添加插件-->
+<plugin>
+    <groupId>org.codehaus.gmaven</groupId>
+    <artifactId>groovy-maven-plugin</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>org.codehaus.groovy</groupId>
+            <artifactId>groovy-all</artifactId>
+            <version>2.0.6</version>
+        </dependency>
+    </dependencies>
+</plugin>
+<!-- 添加Groovy依赖-->
+<dependency>
+    <groupId>org.codehaus.groovy</groupId>
+    <artifactId>groovy-all</artifactId>
+    <version>2.4.7</version>
+</dependency>
+```
+*********************************************
+
+> [参考博客 eclipse开发Groovy代码，与java集成，maven打包编译](http://www.cnblogs.com/rightmin/p/4945797.html) | [Groovy file does not compile in Intellij IDEA](https://stackoverflow.com/questions/8310563/groovy-file-does-not-compile-in-intellij-idea)
+
+```xml
+    <plugin>
+        <!-- 编译插件 -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.7.0</version>
+        <configuration>
+            <target>1.8</target>
+            <source>1.8</source>
+            <encoding>UTF-8</encoding>
+            <compilerId>groovy-eclipse-compiler</compilerId>
+            <verbose>true</verbose>
+        </configuration>
+        <dependencies>
+            <dependency>
+                <groupId>org.codehaus.groovy</groupId>
+                <artifactId>groovy-eclipse-compiler</artifactId>
+                <version>2.9.3-01</version>
+            </dependency>
+            <dependency>
+                <groupId>org.codehaus.groovy</groupId>
+                <artifactId>groovy-eclipse-batch</artifactId>
+                <version>2.5.0-01</version>
+            </dependency>
+        </dependencies>
+    </plugin>
+```
+> 这样的配置就能 `mvn clean package`
+
 ### Groovy调用Java
 - 只要将JAR放入classpath中，只要java能调用到，groovy也能调用到，也就是说直接用，无需特别配置
 - 也可以使用@Grab注解，来加载JAR
+
 ### Java调用Groovy
 > [参考博客](http://www.tuicool.com/articles/i6raAv)
+> [参考 在 Java 应用程序中加一些 Groovy 进来](https://www.ibm.com/developerworks/cn/java/j-pg05245/)
 
 - 从Java调用Groovy需要将Groovy及其相关的JAR放到这个程序的CLASSPATH下
 - Java调用Groovy代码的几种方法
@@ -202,8 +337,14 @@ class Person{
 
 > [示例代码](https://github.com/kuangcp/JavaBase/blob/master/src/main/java/com/classfile/JavaUseGroovy.java)
 
+## 坑
+
+### 默认return
+> 只要在方法最后一行放入表达式, 就会自动return, 这就导致了Groovy不会对方法进行检查, 逻辑复杂时如果少了一个return, 不会报编译错误, 方法直接返回null.  
+> 这个坑, 硬是Debug了近一个小时, debug功力要提升了
+
 ***********************
 ## Grails
 - [入门博客](http://www.jianshu.com/p/32c9b45a788f)
-
+> [入门视频](http://www.icoolxue.com/album/show/341)
 

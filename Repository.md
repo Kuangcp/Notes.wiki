@@ -25,6 +25,7 @@
     - [【Docker】](#docker)
         - [web](#web)
     - [【Go】](#go)
+        - [Fun](#fun)
         - [Demo](#demo)
     - [【Python】](#python)
     - [【Linux】](#linux)
@@ -41,7 +42,7 @@
     - [工作](#工作)
         - [简历](#简历)
 
-`目录 end` |_2018-04-25_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-06-06_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 
 # 【GitRepos】
@@ -52,6 +53,7 @@
 - [稀土](https://github.com/xitu) `掘金的组织`
 - [docker-library](https://github.com/docker-library)`docker仓库组织,含有大量软件的Dockerfile`
 - [aliyun](https://github.com/aliyun)`大厂`
+- [Spring4All](https://github.com/SpringForAll)
 
 ## User
 > 一些值得学习的人 他们的仓库都有必要看一下
@@ -80,6 +82,9 @@
 - [书写规范和建议](https://github.com/sparanoid/chinese-copywriting-guidelines)`比较全面,闲暇可以参考`
 - [阮一峰的博客](https://github.com/ruanyf/articles)`Github账号每日都有提交....`
 - [HstarDoc](https://github.com/hstarorg/HstarDoc)`前端的大量文档`
+
+- [唯品会的规范文档](https://github.com/vipshop/vjtools)`规范这种东西, 各有各家的说法, 适合自己就好`
+
 ## 翻译和搬运
 - [translations](https://github.com/oldratlee/translations)`翻译外国的文章`
 - [掘金翻译计划](https://github.com/xitu/gold-miner)
@@ -88,6 +93,7 @@
 ## 【算法】
 - [魏楚阳的算法学习](https://github.com/brianway/algorithms-learning)
 - [interview](https://github.com/kdn251/interviews)`面试所需算法练习`
+
 
 ***********************************
 ## 【Java】
@@ -125,6 +131,7 @@
 - [myth](https://github.com/yu199195/myth)`可靠消息解决分布式事务框架 `
 - [teaVM](https://github.com/konsoletyper/teavm)`字节码转译成js`
 - [nutzam](https://nutzam.com/index.html)`一个简单的MVC web开发框架`
+- [java-repl](https://github.com/albertlatacz/java-repl)`Java REPL环境`
 
 ### 二次框架
 - [jeesite](https://gitee.com/thinkgem/jeesite)`Spring基础构建的maven jsp项目 bootstrap`
@@ -199,6 +206,9 @@
 ## 【Go】
 - [Go Programming & Concurrency in Practice](https://github.com/hyper0x/goc2p)
 
+### Fun
+- [wtf](https://github.com/senorprogrammer/wtf)`终端中的丰富功能`
+
 ### Demo
 - [gin-example](https://github.com/EDDYCJY/go-gin-example)
     - [对应博客](https://segmentfault.com/a/1190000013297625)
@@ -267,6 +277,7 @@
 - [HelloGibhub](https://github.com/521xueweihan/HelloGitHub)`有趣的项目`
 - [serverless](https://github.com/phodal/serverless)`serverless学习手册`
 - [marp](https://github.com/yhatt/marp/)`markdown书写PPT`
+- [build your own ](https://github.com/danistefanovic/build-your-own-x)`使用各种语言和技术栈,实现一个东西`
 
 ## 工作
 ### 简历

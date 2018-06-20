@@ -6,6 +6,9 @@
     - [基础](#基础)
         - [基础语法](#基础语法)
         - [基础数据类型](#基础数据类型)
+        - [virtualenv](#virtualenv)
+        - [pip](#pip)
+            - [Requirements files](#requirements-files)
     - [变量](#变量)
     - [基本运行结构](#基本运行结构)
         - [序列](#序列)
@@ -17,6 +20,8 @@
         - [运算符](#运算符)
         - [模块](#模块)
     - [【输入输出】](#输入输出)
+        - [输入](#输入)
+        - [输出](#输出)
         - [读取命令行参数](#读取命令行参数)
             - [docopt](#docopt)
             - [Python Fire](#python-fire)
@@ -24,7 +29,9 @@
     - [【类】](#类)
             - [继承](#继承)
     - [【异常】](#异常)
-    - [【文件】](#文件)
+    - [【文件操作】](#文件操作)
+        - [JSON](#json)
+        - [conf或者ini](#conf或者ini)
     - [【测试】](#测试)
     - [【数据库】](#数据库)
         - [【MySQL】](#mysql)
@@ -36,13 +43,42 @@
     - [【常见函数】](#常见函数)
     - [【常见库】](#常见库)
         - [内置库](#内置库)
-        - [自行安装](#自行安装)
+        - [三方库](#三方库)
     - [QT](#qt)
 
-`目录 end` |_2018-05-01_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-06-10_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # Python
 > [Python初学者（零基础学习Python、Python入门）书籍、视频、资料、社区推荐](https://github.com/Yixiaohan/codeparkshare)
+
+- [Python中的多态](http://blog.csdn.net/shangzhihaohao/article/details/7065675)
+- [python输出带颜色的字体](http://www.cnblogs.com/oleli/p/5228880.html)
+
+
+- [Google 开源项目风格指南 (中文版)](http://zh-google-styleguide.readthedocs.io/en/latest/google-python-styleguide/background/) 
+    - `import this` 就会输出Zen Of Python | [官方文档](https://www.python.org/dev/peps/pep-0020/)
+```
+    优美胜于丑陋（Python 以编写优美的代码为目标）
+    明了胜于晦涩（优美的代码应当是明了的，命名规范，风格相似）
+    简洁胜于复杂（优美的代码应当是简洁的，不要有复杂的内部实现）
+    复杂胜于凌乱（如果复杂不可避免，那代码间也不能有难懂的关系，要保持接口简洁）
+    扁平胜于嵌套（优美的代码应当是扁平的，不能有太多的嵌套）
+    间隔胜于紧凑（优美的代码有适当的间隔，不要奢望一行代码解决问题）
+    可读性很重要（优美的代码是可读的）
+    即便假借特例的实用性之名，也不可违背这些规则（这些规则至高无上）
+    
+    不要包容所有错误，除非你确定需要这样做（精准地捕获异常，不写 except:pass 风格的代码）
+    
+    当存在多种可能，不要尝试去猜测
+    而是尽量找一种，最好是唯一一种明显的解决方案（如果不确定，就用穷举法）
+    虽然这并不容易，因为你不是 Python 之父（这里的 Dutch 是指 Guido ）
+    
+    做也许好过不做，但不假思索就动手还不如不做（动手之前要细思量）
+    
+    如果你无法向人描述你的方案，那肯定不是一个好方案；反之亦然（方案测评标准）
+    
+    命名空间是一种绝妙的理念，我们应当多加利用（倡导与号召）
+```
 ## 简介
 
 ### 关于Python2.x与3.x的使用
@@ -60,7 +96,7 @@
 ## 基础
 ### 基础语法
 - 缩进来表示代码块的嵌套关系
-- 单行注释：`#` 多行注释：''' '''
+- 单行注释：`#` 多行注释： `""" """`
 - 空行的重要性，代码段之间有空行，Python之禅
 
 ### 基础数据类型
@@ -77,6 +113,28 @@
     - 三引号 多行字符串
 - 空值 None
 
+### virtualenv
+> [廖雪峰 virtualenv](https://www.liaoxuefeng.com/wiki/0014316089557264a6b348958f449949df42a6d3a2e542c000/001432712108300322c61f256c74803b43bfd65c6f8d0d0000)
+
+`sudo apt install python3-venv`
+
+- 创建环境 `python3 -m venv web` 或者 `virtualenv --no-site-packages web` 不将系统中安装的包带入该环境
+- 启动环境 `source web/bin/activate`
+    - 在环境中使用的pip python 都是环境中的, 其实就是修改了系统的环境变量指向
+- 停用环境 `deactivate`
+
+### pip
+> [pip](https://pip.readthedocs.io/en/stable/) | Python的包管理器
+
+#### Requirements files
+> [pip官方文档 Requirements files](https://pip.readthedocs.io/en/1.1/requirements.html)
+
+1. 导出 `pip freeze > requirements.txt` _这个命令会将当前环境安装的包全部列出来, 适合env环境下使用_
+    - 如果没有使用虚拟环境, 然后只想导出某项目的依赖 [Github pipreqs](https://github.com/bndr/pipreqs)
+    - 安装 : `pip install pipreqs` 然后 `pipreqs /path/to/project`
+2. 使用 `pip install -r requirements.txt`
+
+*******************************
 ## 变量
 - 局部变量：
 - 全局变量：定义在函数外的变量，也称公用变量，函数中 `global x` 声明引用全局变量x
@@ -132,13 +190,12 @@
 - 二维数组的定义：
     - 原始： lists = [[1, 2], [3, 4]]
     - 仿造一维的定义： lists = [[0 for x in range(10)] for y in range(10)] 10*10 初始为0的列表
-    - 简便但是不可行的方法： lists = [[0]*10]*10 这是个坑， 只是声明了一维数组，然后多次引用， 虽然看起来是二维， 引用数据就会发现是一维
+    - 简便但是不可行的方法： lists = [[0]*10]*10 这是个坑， 只是声明了一维数组，然后多次引用， 虽然看起来是二维， 引用数据就会发现是一维  
 
-*****
 #### 元组
 - 元组和列表类似但是元组是创建不可更改的 
     - 和列表相比，相同点：按定义的顺序排序，负索引一致，可以使用分片
-    - 不同点：元组使用的是()，不能增加删除元素，没有index方法但是有in，可以在字典中作为键列表不可以，
+    - 不同点：元组使用的是()，不能增加删除元素，没有index方法但是有in，可以在字典中作为键,列表不可以
     - 由于具有写保护，代码安全，操作速度略快列表
 - 操作：
     - 访问： 和列表一样的索引和分片，
@@ -172,13 +229,14 @@
 ****
 `字符串，列表，元组相互转换：`
 - 字符串-列表 ： list("python")
-- 字符串-元组：tuple("python")
+- 字符串-元组 ： tuple("python")
 - 列表或元组-字符串 join(obj) 参数是列表或元组类型，其元素只能是字符串类型
 
 
 ***************************************
 #### 字符串编码问题(python2问题)
-- [ Python 3的bytes/str之别 ](http://www.ituring.com.cn/article/1116)
+> [ Python 3的bytes/str之别 ](http://www.ituring.com.cn/article/1116)
+
 ![str和bytes的关系](https://raw.githubusercontent.com/Kuangcp/ImageRepos/masters/Tech/python/str_bytes.jpeg)
 
 - 解码 `encode("utf-8")`： str -> bytes
@@ -253,6 +311,19 @@
 
 ************
 ## 【输入输出】
+### 输入
+### 输出
+- python3 print('Hi')
+    - 格式化输出 `print("%10s - %-10s"%(name, addr))`
+```python
+def show_help():
+    start='\033[0;32m'
+    end='\033[0m'
+    print("%-26s %-20s"%(start+"-h"+end, "帮助"))
+```
+
+- python2 print 'Hi'
+
 ### 读取命令行参数
 > [参考博客](http://www.sharejs.com/codes/python/6121)
 
@@ -293,6 +364,16 @@
 > [Github地址](https://github.com/google/python-fire)快速的简洁的生成CLI
 > 不过要自己书写帮助文档输出,小量参数的话,开发十分的便利 可以和类一起,也可以和方法一起
 
+```python
+import fire
+def main(action=None):
+    print(action)
+    if action == '-h':
+        show_help()
+       
+fire.Fire(main)
+// 使用时 py filename.py -h  
+```
 *****************************************
 ## 【函数】
 
@@ -431,7 +512,7 @@
 |EOPError|文件结束标识错误|
 
 *****************
-## 【文件】
+## 【文件操作】
 - 注意路径，Windows系统中要使用反斜杠 \ 
 - 最简单：`file = open('')` 只读打开
 - `使用with来操作 好处是Python自动关闭文件`
@@ -479,8 +560,7 @@
 |wb+ |写打开新可读 |打开删空 |新建打开  |
 |ab+ |追加打开可读 |打开   |新建打开  |
 
-
-`json`
+### JSON
 ```python
     alien = {'color': 'green', 'age': '23'}
     files = 'a.json'
@@ -492,6 +572,28 @@
 ```
 - json.dump()持久化 和 load() 装载
 
+### conf或者ini
+> [参考博客: python操作ini文件](https://www.oschina.net/code/snippet_782578_14344)
+
+```python
+    import os
+    from configparser import ConfigParser
+
+    path = os.path.split(os.path.realpath(__file__))[0]
+    mainConf = path + '/main.conf'
+    cf = ConfigParser()
+    cf.read(mainConf)
+    host = cf.get('redis', 'host')
+
+    # 写 但是要有write节点
+    cf.set('write', 'add', '12')
+    cf.write(open(mainConf, 'r+'))
+    ```
+    _对应的conf_
+    ```conf
+        [redis]
+        host=127.0.0.1
+```
 ******************************
 ## 【测试】
 - 文件名test开头就当做是测试类，不会直接运行
@@ -544,13 +646,15 @@ sudo apt install libfreetype6-dev g++
 - `help(方法名)` 展示方法的说明文档
 - `dir(对象)` 展示对象的方法API
 
+******************************
 ## 【常见库】
 ### 内置库
 - `codecs` 编码
 - `os` 操作系统相关API
+    - 获取脚本绝对路径  `os.path.split(os.path.realpath(__file__))[0]`
 - `subprocess` [代码](https://gitee.com/kcp1104/codes/9ytejo7fl2xmqsr5zwkv380)
 
-### 自行安装
+### 三方库
 - `redis` 和Redis命令完美融合
 - `httpie` HTTP方便的交互
     - POST时 特别注意:`参数==值`

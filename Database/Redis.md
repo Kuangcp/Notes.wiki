@@ -1,11 +1,12 @@
 `目录 start`
  
 - [Redis](#redis)
+    - [Book](#book)
     - [【windows上的基本配置】](#windows上的基本配置)
     - [Linux下的使用](#linux下的使用)
+        - [docker安装redis](#docker安装redis)
         - [命令安装](#命令安装)
         - [解压即用](#解压即用)
-    - [docker安装redis](#docker安装redis)
     - [redis配置文件](#redis配置文件)
     - [Redis命令行常规使用](#redis命令行常规使用)
         - [过期策略](#过期策略)
@@ -32,14 +33,20 @@
         - [自动补全](#自动补全)
         - [构建锁](#构建锁)
         - [任务队列](#任务队列)
+    - [编程语言的使用](#编程语言的使用)
         - [【Java使用redis】](#java使用redis)
-        - [jedis遇到的异常](#jedis遇到的异常)
-        - [SpringBoot使用Redis](#springboot使用redis)
+            - [jedis遇到的异常](#jedis遇到的异常)
+            - [SpringBoot使用Redis](#springboot使用redis)
+        - [Python使用](#python使用)
+        - [webdis](#webdis)
 
-`目录 end` |_2018-04-08_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-06-04_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # Redis
-> [Redis教程](http://www.runoob.com/redis/redis-tutorial.html)
+> [Redis官网](https://redis.io/) | [Redis中文社区](http://www.redis.cn/) | [Redis教程](http://www.runoob.com/redis/redis-tutorial.html) 
+
+## Book 
+> [Redis设计与实现 第二版](http://www.shouce.ren/api/view/a/13483)
 
 ## 【windows上的基本配置】
 - 注册为服务
@@ -51,6 +58,8 @@
 	- 客户端登录 `auth redis1104`
 
 ## Linux下的使用
+### docker安装redis
+> [docker-install-redis](/Linux/Container/Docker_Soft.md)
 
 ### 命令安装
 > 这样不太好做多个redis, 个人不喜欢这种方式
@@ -60,7 +69,8 @@
 - 打开客户端 `redis-cli`
 
 ### 解压即用
-> [下载我打包好的(适用于Linux平台)](https://github.com/Kuangcp/Configs/tree/master/Database/redis)
+> [下载我打包好的(适用于Linux平台)](https://github.com/Kuangcp/Configs/tree/master/Database/redis)  
+> [4.0.2](http://cloud.kuangcp.top/redis-4.0.2.zip) | [3.2.8](http://cloud.kuangcp.top/redis-3.2.8.zip)  
 
 `个人配置步骤:`
 - 官网下载源码，执行`make`进行编译，编译完成后，复制src目录中的`redis-cli redis-server`就可以用了，redis-benchmark可选，测性能
@@ -78,8 +88,6 @@
     basepath=$(cd `dirname $0`; pwd)
     $basepath/redis-cli -p 6379
 ```
-## docker安装redis
-> [docker-install-redis](/Linux/Container/Docker_Soft.md)
 
 ****************************
 ## redis配置文件
@@ -92,6 +100,7 @@
 - 关闭数据库 `shutdown` 他会在关闭前保存数据
 - 保存内存中数据 `save`
 - 认证 `auth` 口令
+- 测试联通性 `ping` 连接成功会返回pong
 
 ### 过期策略
 - `expire key seconds` 设置键的过期时间
@@ -156,22 +165,24 @@
 - `SSCAN key cursor [MATCH pattern] [COUNT count]` 参考 SCAN 命令
 
 #### 有序集合 zset
-> (元素是键值对，键是member成员，值是score分值必须是浮点数
+> 元素是键值对，键是member成员，值是score分值必须是浮点数
 
-- `zadd` 将一个给定分值的成员添加到有序集合里
+- _zadd_ 将一个给定分值的成员添加到有序集合里
 - ZCARD
 - ZCOUNT
-- `zincrby` 自增
-- zrange 根据元素在有序集合中的位置，从有序集合中获取多个元素
-    - zrange name 0 -1 withscores 获取所有并获取分值
-    - zrange name 2 30 withscores 
-- `zrangebyscore` 获取有序集合在给定范围中的所有元素
+- _zincrby_ 自增
+
+- _zrange_ 根据元素在有序集合中的位置，从有序集合中从小到大获取多个元素
+    - `zrange name 0 -1 withscores` 获取所有并获取分值
+    - `zrange name 0 3 withscores`  获取分数最少的4个键值对
+- _zrevrange_ 相反的, 从大到小
+
+- _zrangebyscore_ 获取有序集合在给定范围中的所有元素
     - `zrangebyscore name 0 200 withscores`
 - ZRANK
 - ZREM
 - ZREMRANGEBYRANK
 - ZREMRANGEBYSCORE
-- `zrevrange` 从大到小排序的获取集合元素
 - ZREVRANGEBYSCORE
 - ZREVRANK
 - ZSCORE
@@ -309,6 +320,7 @@
 ### 任务队列
 - 发送邮件
 
+## 编程语言的使用
 ***************************
 ### 【Java使用redis】
 - maven依赖(Spring 4.1.7)：
@@ -365,11 +377,17 @@
 - jedis 使用后要disconnect释放连接,最新版本close就不用了，使用连接池就不用
 - jedis 的事务 使用exec释放事务
 
-### jedis遇到的异常
+#### jedis遇到的异常
 - Invocation of init method failed; nested exception is java.lang.NoSuchMethodError: org.springframework.core.serializer.support.DeserializingConverter
 - 版本对不上，要Spring和Spring-data-redis 和 redis和commons-lang3对应
 - 目前是4.1.7 + 1.6.0 + 2.9.0 + 3.3.2 编译通过了	
 
-### SpringBoot使用Redis
-[SpringBoot配置Redis](/Java/Spring/SpringBootDatabase.md)	
-	
+#### SpringBoot使用Redis
+> [SpringBoot配置Redis](/Java/Spring/SpringBootDatabase.md)	
+
+### Python使用
+> pip install redis 该模块和redis命令的用法几乎一模一样, 上手很快
+
+### webdis
+> [官网](http://webd.is/)
+
