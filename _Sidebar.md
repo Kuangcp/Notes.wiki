@@ -13,6 +13,7 @@
     * [Memorandum](Memorandum)
     * [NotCode](NotCode)
     * [ReadBook](ReadBook)
+    * [Science](Science)
     * [UnReadBook](UnReadBook)
 * 【 Blog 】
     * [Arithmetic](Arithmetic)
@@ -78,13 +79,16 @@
         * [WebPerformance](WebPerformance)
     * 【 Java/Framework 】
         * [Activiti](Activiti)
+        * [Blade](Blade)
         * [Guava](Guava)
         * [Hibernate](Hibernate)
         * [JPA](JPA)
         * [JXls](JXls)
+        * [Kafaka](Kafaka)
         * [Mybatis](Mybatis)
         * [Netty](Netty)
         * [POI](POI)
+        * [Querydsl](Querydsl)
         * [Struts](Struts)
         * [Vertx](Vertx)
     * 【 Java/Spring 】
@@ -104,6 +108,7 @@
     * 【 Java/Tool 】
         * [Gradle](Gradle)
         * [IDEA](IDEA)
+        * [Jetty](Jetty)
         * [Lombok](Lombok)
         * [Maven](Maven)
         * [PyCharm](PyCharm)
@@ -192,6 +197,7 @@
         * [ShortcutKey](ShortcutKey)
         * [WorkThinking](WorkThinking)
     * [AppManual](AppManual)
+    * [CelebrityQuotes](CelebrityQuotes)
     * [CodingThinking](CodingThinking)
     * [Problem](Problem)
     * [RegularExpression](RegularExpression)
