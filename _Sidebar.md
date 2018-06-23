@@ -16,7 +16,6 @@
     * [Science](Science)
     * [UnReadBook](UnReadBook)
 * 【 Blog 】
-    * [Arithmetic](Arithmetic)
     * [Blog](Blog)
     * [Java](Java)
     * [Server](Server)
@@ -66,15 +65,16 @@
         * [IO](IO)
         * [JDBC](JDBC)
         * [JMS](JMS)
+        * [Java7](Java7)
         * [Java8](Java8)
         * [JavaPerformance](JavaPerformance)
+        * [JavaReleaseVersion](JavaReleaseVersion)
         * [JavaTest](JavaTest)
         * [MultipleLanguage](MultipleLanguage)
         * [ProgramThinking](ProgramThinking)
         * [Reflect](Reflect)
         * [Socket](Socket)
         * [Thread](Thread)
-        * [Update](Update)
         * [Web](Web)
         * [WebPerformance](WebPerformance)
     * 【 Java/Framework 】
@@ -120,7 +120,6 @@
     * [Log](Log)
     * [MIS](MIS)
     * [RESTful](RESTful)
-    * [UsuallyLibAPI](UsuallyLibAPI)
     * [ZenOfPattern](ZenOfPattern)
 * 【 Linux 】
     * 【 Linux/Alpine 】
@@ -160,8 +159,6 @@
     * 【 MyBlog/Problem 】
         * [shared-libiraries](shared-libiraries)
     * [2018-3-15-install-deepin](2018-3-15-install-deepin)
-    * [how-to-use-junit](how-to-use-junit)
-    * [how-to-use-junit5](how-to-use-junit5)
     * [why-put-netty-in-tomcat](why-put-netty-in-tomcat)
 * 【 Python 】
     * [Python](Python)
@@ -180,7 +177,6 @@
         * [Concurrent](Concurrent)
         * [Network](Network)
         * [Profile](Profile)
-        * [TestTheory](TestTheory)
         * [WebSecurity](WebSecurity)
     * 【 Skills/Document 】
         * [MarkDown](MarkDown)
@@ -191,6 +187,12 @@
         * [VirtualBox](VirtualBox)
     * 【 Skills/Spider 】
         * [SpiderBase](SpiderBase)
+    * 【 Skills/Test 】
+        * [Junit](Junit)
+        * [Junit5](Junit5)
+        * [TestNG](TestNG)
+        * [TestTheory](TestTheory)
+        * [hamcrest](hamcrest)
     * 【 Skills/Work 】
         * [InterviewSkill](InterviewSkill)
         * [PomodoroTechnique](PomodoroTechnique)
