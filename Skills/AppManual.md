@@ -9,12 +9,6 @@
     - [网络工具](#网络工具)
         - [nmap](#nmap)
         - [apache benchmark](#apache-benchmark)
-    - [终端工具](#终端工具)
-        - [xclip](#xclip)
-        - [zssh](#zssh)
-        - [Autojump](#autojump)
-        - [asciinema](#asciinema)
-        - [tmux](#tmux)
     - [日常工具](#日常工具)
         - [输入法](#输入法)
             - [搜狗输入法](#搜狗输入法)
@@ -32,6 +26,8 @@
         - [textadept](#textadept)
             - [快捷键](#快捷键)
         - [Sublime](#sublime)
+            - [快捷键](#快捷键)
+            - [crack](#crack)
         - [VSCode](#vscode)
             - [快捷键](#快捷键)
             - [代码片段](#代码片段)
@@ -54,6 +50,7 @@
         - [FireFox](#firefox)
             - [开发版本](#开发版本)
             - [必备插件](#必备插件)
+            - [配置](#配置)
         - [seamonkey](#seamonkey)
         - [Chrome](#chrome)
             - [主题](#主题)
@@ -64,7 +61,7 @@
     - [安全工具](#安全工具)
         - [gpg](#gpg)
 
-`目录 end` |_2018-06-20_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-07-06_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # 软件使用记事
 ## 【包管理】
@@ -119,55 +116,6 @@
 
 - 测试本机超过100连接报错 104: 
     - [Blog:解决问题](http://www.cnblogs.com/archoncap/p/5883723.html)
-
-**********
-## 终端工具
-### xclip
-> 便捷的文本复制
-- `cat README.md | xclip -sel clip` 将文件复制到剪贴板
-
-***********
-### zssh
-> 便捷的文件传输
-
-- [参考博客](http://blog.csdn.net/ygm_linux/article/details/32321729)
-
-********
-### Autojump
-> 统计cd 目录，方便目录跳转
-
-- `apt install autojump` 设置为自动运行 `echo '. /usr/share/autojump/autojump.sh' >> ~/.bashrc`
-    - `j -v` 查看安装版本
-    - `j --stat` 查看统计信息
-    - `j --help`
-    - `jo code` 打开code文件夹
-    - `jco c` 打开子目录
-- `ls -l ~/.local/share/autojump/` 统计信息的目录，清除就相当于卸载重装了
-
-************************************
-### asciinema
-> 终端录制工具
-
-- 执行 `asciinema`或`asciinema rec` 即可开始录制
-- 要注册就运行 `asciinema auth` 进入输出的网址，填邮箱和名字即可（每次登录都要这样。或者使用邮件来确认，麻烦ing）
-
-***********************************
-### tmux
-> 好用的管理会话的软件
-
-- [tmux 入门](http://blog.jobbole.com/87278/)
-
-`入门使用`
-- 新建会话 `tmux new -s test`
-- 断开会话但是后台运行 `ctrl-b d`
-- 连接会话 `tmux a -t test`
-
-- `tmux new -s myth`  新建一个窗口 
-- `Ctrl B`  再 `C`  新建一个窗口 `Ctrl B` `数字键`切换指定窗口
-- 连接远程服务器，运行一个阻塞命令
-    - `Ctrl B` `D` 可以合上电脑（休眠）
-    - `tmux ls` 显示所有 `tmux a -t myth` 连上指定名字的就继续了
-
 
 ************************************
 ## 日常工具
@@ -227,7 +175,7 @@ _批量修改_
 > 简洁的编辑器，可配置挺多，打开速度快
 
 ### textadept
-> 基于前者进行开发，十分简洁，有着和sublime的外观和速度，没有他的功能强大但也没有他的烦心bug！
+> 基于前者进行开发，十分简洁，有着和sublime的外观和速度，没有他的功能强大但也没有他的烦心bug！ 但是自己定制时难度有点大
 > [官方手册](https://foicica.com/textadept/manual.html)
 
 - Github 地址[textadept](https://github.com/rgieseke/textadept/)
@@ -249,15 +197,24 @@ _个人配置_
 **********************************
 ### Sublime 
 - 如果出现小bug，就直接删除 ～.config 下的 sublime文件夹注意注册证书拷出来
-- 还是挺好的，小巧，但是中文硬伤 用来阅读代码比较合适
 - 中文不兼容解决方法： 3143版本号下：
     - 搜索安装插件 ChineseLocalizations 就能汉化 
     - 修改配置文件 添加`"font_face": "DeJaVu Sans Mono",` 就解决了字体错位的问题
     - 保存为项目来切换管理更为方便
-- [参考博客](http://www.cnblogs.com/hollow/p/6496469.html) | [3143码](https://gitee.com/kcp1104/codes/89xfugn5dwoyr23vchikb54)
 - 主题安装 Boxy Theme 以及  A File Icon 就能切换多种主题了 [参考博客](https://www.zhihu.com/question/46266742)
-- [sublime的常用快捷键](http://www.cnblogs.com/kristen-zou/p/7641158.html)
 - [配置C/C++开发环境](http://www.cnblogs.com/flipped/p/5836002.html)
+
+**关闭自动检查升级**
+- setting 中 "update_check":false
+#### 快捷键
+> [参考博客: Sublime Text 3 快捷键](http://www.cnblogs.com/roadone/p/7745641.html)
+> [sublime的常用快捷键](http://www.cnblogs.com/kristen-zou/p/7641158.html)
+
+#### crack
+> [3143码](https://gitee.com/kcp1104/codes/89xfugn5dwoyr23vchikb54#sublime-3143-Key)
+
+- [参考博客](http://www.cnblogs.com/hollow/p/6496469.html)
+- [3143 1](https://fatesinger.com/100121) | [3143 2](https://fatesinger.com/100227) [3176](https://fatesinger.com/100237) 
 
 ************************************
 ### VSCode
@@ -436,6 +393,14 @@ CMD编辑器
 - `围脖是个好图床哟` 方便的图床,但是要登录微博
 - `滴答清单` 全平台可使用
 
+#### 配置
+> 主要是 about:config 
+
+1. 此地址使用了一个通常用于网络浏览以外的端口 
+    1. 地址栏 : `about:config` 
+    1. 右键新建字符串 `network.security.ports.banned.override` 
+    1. 输入值 81,88,98 也可以是 6000-6005, 省事就 0-65535(不建议)
+*********************
 ### seamonkey
 > Mozilla基金会另一个项目 [seamonkey](https://www.seamonkey-project.org/) 亮点在于内置IRC
 

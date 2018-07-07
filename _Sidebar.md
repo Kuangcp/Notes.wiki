@@ -184,6 +184,7 @@
     * 【 Skills/FrameWork 】
         * [JavaBoot](JavaBoot)
     * 【 Skills/Soft 】
+        * [Terminal](Terminal)
         * [VirtualBox](VirtualBox)
     * 【 Skills/Spider 】
         * [SpiderBase](SpiderBase)
