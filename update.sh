@@ -29,7 +29,7 @@ clean(){
 # 拉取最新笔记
 pull(){
     # git clone --depth 1 git@github.com:Kuangcp/Notes.git
-    git clone --depth 1 https://gitee.com/kcp1104/Notes.git
+    git clone --depth 1 https://gitee.com/gin9/Notes.git
     cd Notes && python3 create_tree.py -w && cd ..
     mv Notes/* .
     rm -rf Notes

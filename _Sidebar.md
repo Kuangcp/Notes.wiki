@@ -1,6 +1,5 @@
 * [ Introduction ](Home)
 * [ ApiAndDoc ](ApiAndDoc)
-* [ AppList ](AppList)
 * [ Platform ](Platform)
 * [ Process ](Process)
 * [ Repository ](Repository)
@@ -10,6 +9,7 @@
     * [CleanCode](CleanCode)
     * [Font](Font)
     * [FreeBook](FreeBook)
+    * [HistoricalBias](HistoricalBias)
     * [Memorandum](Memorandum)
     * [NotCode](NotCode)
     * [ReadBook](ReadBook)
@@ -46,10 +46,13 @@
 * 【 Functional 】
     * [Clojure](Clojure)
     * [FPBase](FPBase)
-    * [Go](Go)
     * [Groovy](Groovy)
     * [Kotlin](Kotlin)
     * [Scala](Scala)
+* 【 Go 】
+    * [GoBase](GoBase)
+    * [GoDatabase](GoDatabase)
+    * [GoRestful](GoRestful)
 * 【 Java 】
     * 【 Java/AdvancedLearning 】
         * [Annotation](Annotation)
@@ -67,6 +70,7 @@
         * [JMS](JMS)
         * [Java7](Java7)
         * [Java8](Java8)
+        * [JavaDatabase](JavaDatabase)
         * [JavaPerformance](JavaPerformance)
         * [JavaReleaseVersion](JavaReleaseVersion)
         * [JavaTest](JavaTest)
@@ -91,6 +95,7 @@
         * [Querydsl](Querydsl)
         * [Struts](Struts)
         * [Vertx](Vertx)
+    * 【 Java/MSA 】
     * 【 Java/Spring 】
         * [Spring](Spring)
         * [Spring5](Spring5)
@@ -132,6 +137,7 @@
         * [LinuxFile](LinuxFile)
         * [LinuxNet](LinuxNet)
         * [LinuxPerformance](LinuxPerformance)
+        * [LinuxProblem](LinuxProblem)
         * [ReleaseExperience](ReleaseExperience)
         * [Ssh](Ssh)
     * 【 Linux/Centos 】
@@ -139,7 +145,6 @@
     * 【 Linux/Container 】
         * [Docker](Docker)
         * [DockerFile](DockerFile)
-        * [DockerService](DockerService)
         * [DockerSoft](DockerSoft)
         * [Kubernetes](Kubernetes)
     * 【 Linux/Debian 】
@@ -173,6 +178,7 @@
 * 【 Skills 】
     * 【 Skills/CS 】
         * [Arithmetic](Arithmetic)
+        * [CharacterEncoding](CharacterEncoding)
         * [Computer](Computer)
         * [Concurrent](Concurrent)
         * [Network](Network)
@@ -181,6 +187,8 @@
     * 【 Skills/Document 】
         * [MarkDown](MarkDown)
         * [RequirementsDocument](RequirementsDocument)
+    * 【 Skills/Ecology 】
+        * [MSA](MSA)
     * 【 Skills/FrameWork 】
         * [JavaBoot](JavaBoot)
     * 【 Skills/Soft 】
@@ -197,7 +205,6 @@
     * 【 Skills/Work 】
         * [InterviewSkill](InterviewSkill)
         * [PomodoroTechnique](PomodoroTechnique)
-        * [ShortcutKey](ShortcutKey)
         * [WorkThinking](WorkThinking)
     * [AppManual](AppManual)
     * [CelebrityQuotes](CelebrityQuotes)

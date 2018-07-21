@@ -9,7 +9,7 @@
             - [主题](#主题)
                 - [自己定制](#自己定制)
 
-`目录 end` |_2018-06-19_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-07-08_| [码云](https://gitee.com/gin9) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # Zsh
 > [arch zsh wiki](https://wiki.archlinux.org/index.php/Zsh)
@@ -55,9 +55,9 @@ _额外安装_
     - `git clone https://github.com/bhilburn/powerlevel9k.git ~/.oh-my-zsh/custom/themes/powerlevel9k`
     - `powerlevel9k/powerlevel9k`
 
-- Bullet Train (桌面在用)
+- Bullet Train (桌面在用) | [Github repo](https://github.com/caiogondim/bullet-train.zsh)
     - Source Code Pro for Powerline + Powerline + Awesonme 的 Bold 字体搭配最合适
-- muse 服务器在使用
+
 - spaceship
     - [地址](https://www.ctolib.com/denysdovhan-spaceship-zsh-theme.html)
 

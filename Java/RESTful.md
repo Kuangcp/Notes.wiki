@@ -5,10 +5,8 @@
         - [资源 Resources](#资源-resources)
         - [表现层 Representation](#表现层-representation)
         - [状态转化 State Transfer](#状态转化-state-transfer)
-    - [Java](#java)
-        - [Spring](#spring)
 
-`目录 end` |_2018-05-26_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-07-16_| [码云](https://gitee.com/gin9) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # RESTful风格
 > 要理解RESTful架构，最好的方法就是去理解Representational State Transfer这个词组到底是什么意思，它的每一个词代表了什么涵义。
@@ -29,6 +27,8 @@
 
 
 > [参考博客: 理解RESTful架构](http://www.ruanyifeng.com/blog/2011/09/restful.html)
+"QuestionSeconds":1,
+"Question":"请按顺序查找数字",
 
 > [RESTful Best Practices](https://segmentfault.com/a/1190000002949234)
 > [理解本真的REST架构风格](http://www.infoq.com/cn/articles/understanding-restful-style)
@@ -57,8 +57,3 @@ URI只代表资源的实体，不代表它的形式。严格地说，有些网�
 
 
 - [ ]  需要整理和计划如何规范化实现这个接口
-
-
-## Java
-### Spring
-> [Guide](https://spring.io/guides/gs/actuator-service/)

@@ -2,6 +2,7 @@
  
 - [Linux系统](#linux系统)
     - [系统管理](#系统管理)
+        - [文件系统对比](#文件系统对比)
         - [桌面环境对比](#桌面环境对比)
         - [文件管理器对比](#文件管理器对比)
         - [终端模拟器对比](#终端模拟器对比)
@@ -10,16 +11,10 @@
         - [用户组管理](#用户组管理)
         - [时间管理](#时间管理)
         - [自启服务管理](#自启服务管理)
-    - [【软件管理】](#软件管理)
+    - [软件管理](#软件管理)
         - [安装命令](#安装命令)
     - [安装Linux发行版](#安装linux发行版)
-        - [【常见问题】](#常见问题)
-            - [终端错误提示音](#终端错误提示音)
-            - [Ubuntu与Windows10时间相差8小时的解决](#ubuntu与windows10时间相差8小时的解决)
-            - [终端开启慢](#终端开启慢)
-            - [命令找不到](#命令找不到)
-            - [Deepin的NVIDIA驱动问题](#deepin的nvidia驱动问题)
-    - [【Tips】](#tips)
+    - [Tips](#tips)
         - [一行执行多条命令](#一行执行多条命令)
         - [让命令在后台运行](#让命令在后台运行)
             - [关闭ssh回话不能运行](#关闭ssh回话不能运行)
@@ -27,7 +22,7 @@
         - [修改主机名](#修改主机名)
     - [终端快捷键](#终端快捷键)
 
-`目录 end` |_2018-06-27_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-07-11_| [码云](https://gitee.com/gin9) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # Linux系统
 > 只是记录了debian系的Linux, 不过也是大同小异
@@ -35,6 +30,11 @@
 ## 系统管理
 > sudo 其实是软件 早该意识到的，所有的命令都是可执行文件  
 > [笔记: 发行版之别](/Linux/Release_Experience.md)
+
+### 文件系统对比
+> [参考博客: 如何选择文件系统：EXT4、Btrfs 和 XFS ](https://linux.cn/article-7083-1.html)
+
+目前 Linux 大多采用 ext3 
 
 ### 桌面环境对比
 - gnome 占用资源中等，个人对该桌面不感冒
@@ -144,13 +144,13 @@
 ### 时间管理
 > [同步Linux服务器时间](http://www.cnblogs.com/chenmh/p/5485829.html)
 
-_同步时间_
+**同步时间**
 1. 修改时区 `cp -y /usr/share/zoneinfo/Asia/Shanghai /etc/localtime`
 2. 同步时间 `/usr/sbin/ntpdate -u cn.pool.ntp.org`
 3. 查看硬件时间 `hwclock -r`
     - 如果不同步就需要写入时间 `hwclock -w` _因为系统重启是参考硬件时间的_
 
-_自动同步时间_
+**自动同步时间**
 1. 配置开机自动校验 `vim /etc/rc.d/rc.local`
     - `/usr/sbin/ntpdate -u cn.pool.ntp.org> /dev/null 2>&1; /sbin/hwclock -w`
 2. 配置定时任务 `crontab -e`
@@ -173,7 +173,7 @@ _系统运行级别_
     6        重新启动 
 ```
 ******************
-## 【软件管理】
+## 软件管理
 ### 安装命令
 - 1,deb 安装deb包
 	- ` sudo  dpkg  -i  *.deb`
@@ -209,39 +209,12 @@ _系统运行级别_
     - 如果新手直接全部` / `就行了，再加个交换分区 
     - 如果为了日后重装系统方便,那么分两个区 `/` 和 `/home`
         - 这样的话,就建议大量软件使用解压版,这样重装系统带来的影响最小,那么`/home`就要分大一点
-        - 例如我: `/`只用了22G `/home`用了40G
+        - 例如我: `/`只用了22G `/home`用了40G(公司的Deepin分了100G /home 用了75G了)
 
 > 新手的话特别注意不要随意用sudo然后更改配置文件，容易导致系统crash（除非你明确的知道这个更改操作的作用）
 
-### 【常见问题】
-#### 终端错误提示音
-- 临时关闭：`rmmod pcspkr` 临时开启：`modprobe pcspkr`
-- 编辑 `/etc/inputrc`，找到`#set bell-style none`这一行，去掉前面的注释符号
-
-`下面的方法不敢试`
-- 对于Debian/Ubuntu系统，使用root身份执行：
-    - `sudo echo "blacklist pcspkr" >> /etc/modprobe.d/blacklist`
-- 对于CentOS/Redhat/RHEL/Fedora系统，使用root身份执行：
-    - `echo "alias pcspkr off" >> /etc/modprobe.conf `
-
-#### Ubuntu与Windows10时间相差8小时的解决
-- `timedatectl set-local-rtc true `
-
-
-#### 终端开启慢 
-- 检查 .bashrc 文件 看是否有可疑脚本,
-    -  这次就是因为sdkman的原因导致巨慢,那上次搞得我新建用户,重装系统是什么原因呢?
-
-#### 命令找不到
-- `sudo找不到` 就安装 sudo
-- locale-gen 安装locales 使用`locale-gen --purge`命令进行更新编码
-
-#### Deepin的NVIDIA驱动问题
-- [论坛博客](https://bbs.deepin.org/forum.php?mod=viewthread&tid=132312)
-    - `sudo apt-get install bumblebee-nvidia nvidia-driver nvidia-settings`
-
 *****************************************************
-## 【Tips】
+## Tips
 > man help 后接使用的命令，就可以得到用户手册和帮助文档
 
 ### 一行执行多条命令 

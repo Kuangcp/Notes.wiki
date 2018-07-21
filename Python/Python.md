@@ -50,14 +50,17 @@
         - [三方库](#三方库)
     - [QT](#qt)
 
-`目录 end` |_2018-06-13_| [码云](https://gitee.com/kcp1104) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
+`目录 end` |_2018-07-20_| [码云](https://gitee.com/gin9) | [CSDN](http://blog.csdn.net/kcp606) | [OSChina](https://my.oschina.net/kcp1104)
 ****************************************
 # Python
+> [官网](https://www.python.org/)
+
 > [Python初学者（零基础学习Python、Python入门）书籍、视频、资料、社区推荐](https://github.com/Yixiaohan/codeparkshare)
 
 - [Python中的多态](http://blog.csdn.net/shangzhihaohao/article/details/7065675)
 - [python输出带颜色的字体](http://www.cnblogs.com/oleli/p/5228880.html)
 
+> [Anaconda](https://docs.anaconda.com/anaconda/install/linux)`一站式集成环境`
 ## 简介
 
 ### 关于Python2.x与3.x的使用
@@ -76,8 +79,6 @@
 
 ### Docker
 > [docker hub](https://hub.docker.com/_/python/)
-
-
 
 
 ## 基础
@@ -295,11 +296,14 @@
     - 删除指定键并返回值 ：pop() 
     - 合并另一个字典：update() 
     - in 
+
 - 嵌套：
     - 字典套列表 `{'d':['we','e']}` 
     - 列表套字典，当成普通类型包含即可
     - 字典套字典
     
+- [ ] 字典的排序问题
+
 ### 运算符
 - 算术运算符
     - 加减一样，`*` 乘,不仅可以用于数字，还可以用于字符串 ，`/` 除，和Java不一样，整数相除也会得到浮点数
@@ -494,8 +498,8 @@ fire.Fire(main)
 ```python
     try:
         print(5/0)
-    except ZeroDivisionError:
-        print("0 不能做除数")
+    except ZeroDivisionError as err:
+        print("0 不能做除数", err)
     else:
         print("成功")
     finally:
@@ -689,8 +693,11 @@ _or (if you need to use Python 2)_
 ## 常见库
 ### 内置库
 - `codecs` 编码
+
 - `os` 操作系统相关API
     - 获取脚本绝对路径  `os.path.split(os.path.realpath(__file__))[0]`
+    - 获取用户目录 `os.environ['HOME']` | `os.path.expandvars('$HOME')` | `os.path.expanduser('~')`
+
 - `subprocess` [代码](https://gitee.com/kcp1104/codes/9ytejo7fl2xmqsr5zwkv380)
 
 #### 时间处理
@@ -703,6 +710,7 @@ _time_
     - POST时 特别注意:`参数==值`
 - [python-excel](http://www.python-excel.org/)
 - `python-docx` [文档](https://python-docx.readthedocs.io/en/latest/)
+- `chef` [文档](https://docs.chef.io/resource_python.html) `Use the python resource to execute scripts using the Python interpreter`
 
 ********************
 ## QT
